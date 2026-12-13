@@ -1,5 +1,5 @@
 from svgwrite import Drawing
-from svgwrite.shapes import Rect, Circle
+from drawLib import drawSquare, drawCircle, saveSvg
 
 
 def showOptions() -> None:
@@ -11,59 +11,46 @@ def showOptions() -> None:
     return None
 
 
-def drawSquare(PDwg: Drawing) -> None:
-    print("Insert square")
-    Left = int(input("- Left edge position: "))
-    Top = int(input("- Top edge position: "))
-    Side = int(input("- Side length: "))
-    Fill = input("- Fill color: ")
-    Stroke = input("- Stroke color: ")
-    PDwg.add(Rect(insert=(Left, Top), size=(Side, Side), fill=Fill, stroke=Stroke))
-    return None
-
-
-def drawCircle(PDwg: Drawing) -> None:
-    print("Insert circle")
-    X = int(input("- Center X coord: "))
-    Y = int(input("- Center Y coord: "))
-    Radius = int(input("- Radius: "))
-    Fill = input("- Fill color: ")
-    Stroke = input("- Stroke color: ")
-    PDwg.add(Circle(center=(X, Y), r=Radius, fill=Fill, stroke=Stroke))
-    return None
-
-
-def saveSvg(PDwg: Drawing) -> None:
-    Filename = input("Insert filename: ")
-    print(f'Saving file to "{Filename}"')
-    if input("Proceed (y/n)?: ").lower() == "y":
-        PDwg.saveas(Filename, pretty=True, indent=2)
-        print("Vector saved successfully!")
-    return None
-
-
 def main() -> None:
-    Dwg = Drawing()
     print("Program starting.")
+    Dwg = Drawing()
+
     while True:
         showOptions()
         Choice = input("Your choice: ")
         if Choice == "1":
-            drawSquare(Dwg)
+            print("Insert square")
+            left = int(input("- Left edge position: "))
+            top = int(input("- Top edge position: "))
+            sideLength = int(input("- Side length: "))
+            color = input("- Fill color: ")
+            strokeColor = input("- Stroke color: ")
+            drawSquare(Dwg, left, top, sideLength, color, strokeColor)
         elif Choice == "2":
-            drawCircle(Dwg)
+            print("Insert circle")
+            centerX = int(input("- Center X coord: "))
+            centerY = int(input("- Center Y coord: "))
+            radius = int(input("- Radius: "))
+            color = input("- Fill color: ")
+            stroke = input("- Stroke color: ")
+            drawCircle(Dwg, centerX, centerY, radius, color, stroke)
         elif Choice == "3":
-            saveSvg(Dwg)
+            filename = input("Insert filename: ")
+            print(f'Saving file to "{filename}"')
+            proceed = input("Proceed (y/n)?: ")
+            if proceed.lower() == "y":
+                saveSvg(Dwg, filename)
+                print("Vector saved successfully!")
         elif Choice == "0":
             print("Exiting program.")
             print()
             break
         else:
-            print("Unknown option.")
+            print("Unknown option!")
         print()
+
     print("Program ending.")
     return None
-
 
 if __name__ == "__main__":
     main()
